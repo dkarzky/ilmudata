@@ -1,0 +1,22 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Flask app (dev)",
+			"type": "shell",
+			"command": "$env:FLASK_APP=\"app.py\"; $env:FLASK_ENV=\"development\"; $env:PYTHONPATH=(Get-Location).Path; D:/laragon/www/ilmudata/UTS/.venv/Scripts/python.exe -c \"from app import app; print('Import OK')\"",
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint - stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Quick API smoke checks",
+			"type": "shell",
+			"command": "$env:PYTHONPATH=(Get-Location).Path; D:/laragon/www/ilmudata/UTS/.venv/Scripts/python.exe - << 'PY'\nimport json\nfrom app import app\nc=app.test_client()\nfor ep in ['/api/summary','/api/gender_distribution','/api/spending_segments','/api/top_countries']:\n    r=c.get(ep)\n    print(ep, '->', r.status_code, len(r.get_data()))\nPY",
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}
